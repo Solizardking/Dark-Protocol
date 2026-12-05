@@ -94,11 +94,40 @@ an unfinished proof, not a failed one. The complete run record is in
 [`dark-protocol/aristotle/`](dark-protocol/aristotle/).
 
 **The ask:** we are seeking sponsorship in **Harmonic Aristotle
-credits** — estimated **$1,000–$2,000** — to finish verifying these
-seven properties. Formal verification is the last technical gate before
+credits** — estimated **$1,000–$2,000** — to finish verifying the
+remaining properties (deposit binding is now proved — see below).
+Formal verification is the last technical gate before
 the MPC ceremony and any mainnet conversation: confidential compute,
 private AI inference, and perpetual trading on Solana should not hold
 other people's money on the strength of tests alone.
+
+### First result — deposit binding PROVED (2026-12-05)
+
+A dedicated Aristotle project, `dark-protocol-p4-deposit-binding`
+(`2180d381-18d6-4ca8-a1d8-6053aa24aae7`), has completed: the property
+**`dark_protocol.deposit.binding`** (`src/lib.rs:130`) is **PROVED** —
+the amount in a deposit is mathematically sealed to the note it
+creates (the NEW-1 property).
+
+The boundary, stated exactly:
+
+- The proof accepts the call-history parts of the property at the
+  level of the calls `deposit` makes to its callees' stated contracts
+  — each contract call recorded once, in order. (The run's clarifying
+  question, ID `9bac1e26-4c6e-5e4f-a5d5-ff626fe0284d`, was answered
+  with option 2.) The PROVED verdict stands under that documented
+  boundary.
+- The verdict covers the Rust source under Harmonic's rustc
+  1.97.0-nightly semantics. It is **not** a proof about the deployed
+  on-chain artefact.
+- `sol_poseidon` and the alt_bn128 / Groth16 verifier path are stated
+  contracts and assumptions in the specification — not proved facts.
+
+The claim, exactly: **deposit binding is formally verified under
+documented assumptions.** The broader pilot suite (project
+`dark-protocol-pilot`, `4d9bdb7f-7176-492d-9e31-219601fc0f30`) is
+still being verified — its continuation run is in progress and has
+produced no verdicts yet.
 
 ### Formal verification — Certora track (2026-11-24)
 
