@@ -644,6 +644,13 @@ See [JUPITER_INTEGRATION.md](./JUPITER_INTEGRATION.md) for complete integration 
 - [ ] Zellic (Pending)
 - [ ] OtterSec (Pending)
 
+### Formal Verification
+- [x] **Deposit binding — PROVED (Aristotle / Harmonic, 2026-12-05).** The property `dark_protocol.deposit.binding` (`src/lib.rs:130`) was proved in a dedicated Aristotle project (`dark-protocol-p4-deposit-binding`, ID `2180d381-18d6-4ca8-a1d8-6053aa24aae7`).
+  - Boundary: the run's clarifying question (ID `9bac1e26-4c6e-5e4f-a5d5-ff626fe0284d`) was answered with option 2 — the call-history parts are accepted as proved at the level of the calls `deposit` makes to its callees' stated contracts (each contract call recorded once, in order).
+  - The verdict covers the Rust source under Harmonic's rustc 1.97.0-nightly semantics — not the deployed on-chain artefact.
+  - `sol_poseidon` and the alt_bn128 / Groth16 verifier path are stated contracts / assumptions, not proved facts.
+  - Claim ceiling: the deposit binding is formally verified under documented assumptions. The protocol as a whole is not claimed formally verified; the seven-property pilot suite is still being verified (continuation run in progress, no verdicts yet). Full record: [`aristotle/README.md`](aristotle/README.md).
+
 ### Best Practices
 1. Never share your viewing key
 2. Backup your mnemonic securely

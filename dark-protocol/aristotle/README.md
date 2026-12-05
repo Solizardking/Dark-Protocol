@@ -14,6 +14,14 @@ Public page: NOT updated on this failed run, per the dev's 2026-11-18 order — 
 Watch cron `aristotle-pilot-watch` removed by this run (watch ends with the run).
 Original submission note: SUBMITTED 2026-11-18 ~11:52 EST with the dev's explicit approval, billed to the dev's personal organization. Balance at submit: 500 granted credits, 0 purchased. Login: device-code flow, key "aristotle CLI on htch-runtime" in `~/.config/aristotle/credentials.json`. CLI quirk on this VM: sanitize `NO_PROXY=localhost,127.0.0.1` for every aristotle command, and `aristotle login` needs `< /dev/null` to take the browser device-code path.
 
+## Deposit binding — PROVED in a dedicated project (2026-12-05)
+
+A separate Aristotle project, **dark-protocol-p4-deposit-binding** (ID `2180d381-18d6-4ca8-a1d8-6053aa24aae7`), completed on 2026-12-05: the property **`dark_protocol.deposit.binding`** (`src/lib.rs:130`) is **PROVED**.
+
+Verification boundary (as documented for the run): the run's clarifying question (ID `9bac1e26-4c6e-5e4f-a5d5-ff626fe0284d`) was answered with option 2 — accept the call-history parts as proved at the level of the calls `deposit` makes to its callees' stated contracts (each contract call recorded once, in order), and say so in the boundary. The PROVED verdict stands under that documented boundary. As with all Aristotle verdicts here: the verdict covers the Rust source under Harmonic's rustc 1.97.0-nightly semantics, NOT the deployed on-chain artefact; `sol_poseidon` and the alt_bn128 / Groth16 verifier path are stated contracts / assumptions, not proved facts. Published claim ceiling: deposit binding is "formally verified under documented assumptions" — the protocol as a whole is not claimed formally verified.
+
+The pilot project above (`4d9bdb7f-7176-492d-9e31-219601fc0f30`) remains a separate track: its continuation run is IN PROGRESS as of 2026-12-05 ~04:37 EST and its seven properties have no verdicts yet. Published to protocol.darkx402.com (home + article) and the GitHub README on 2026-12-05.
+
 ## What the pilot is
 
 One scoped Aristotle (Harmonic) formal-verification project over the
