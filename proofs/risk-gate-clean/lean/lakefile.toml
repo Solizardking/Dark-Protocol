@@ -1,0 +1,14 @@
+name = "risk_gate_check"
+defaultTargets = ["AristotleHWLib", "AristotleHWOut", "Spec"]
+
+[[lean_lib]]
+name = "AristotleHWLib"
+globs = ["AristotleHWLib.+"]
+
+[[lean_lib]]
+name = "AristotleHWOut"
+globs = ["AristotleHWOut.+"]
+
+[[lean_lib]]
+name = "Spec"
+globs = ["Spec.+"]

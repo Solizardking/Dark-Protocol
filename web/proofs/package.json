@@ -1,0 +1,24 @@
+{
+  "name": "dark-protocol-proofs-explorer",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Static explorer for the Aristotle verification results in /proofs. Reads a generated proofs.json.",
+  "scripts": {
+    "gen": "node ../../proofs/scripts/build-proofs-json.mjs",
+    "dev": "npm run gen && vite",
+    "build": "npm run gen && vite build",
+    "preview": "vite preview",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-markdown": "^10.0.0",
+    "remark-gfm": "^4.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.0.0",
+    "vite": "^7.0.0"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "title": "risk_gate built with the planted DEMO_CAP_BUG: R-2 window cap",
+  "program": "risk_gate.sv (hardware risk gate, default parameters W=32, MAX_NOTIONAL=500000, MAX_WINDOW_SPEND=2000000, MAX_LOSS=1000000)",
+  "source": {
+    "repo": "https://github.com/Solizardking/aristotle-agent",
+    "path": "hw/risk_gate.sv",
+    "commit": "a71db20 (origin/main at assembly time; file introduced earlier, byte-identical)",
+    "note": "sha256 f5579c5a75e90a214dc7610ce4b3e379c1b6d0184312c3b561e811f1262d58c0, identical to the file Aristotle checked."
+  },
+  "recheck_kind": "spec-compiles",
+  "spec_file": "spec/risk_gate_spec.md",
+  "lean_files": [
+    "lean/Spec/Setup.lean",
+    "lean/Spec/Property.lean",
+    "lean/AristotleHWOut/Public/riskgate.lean",
+    "lean/AristotleHWOut/Public/SVA_riskgate.lean",
+    "lean/AristotleHWOut/Public/SVATheorems.lean"
+  ],
+  "assumptions": [
+    {
+      "by": "Aristotle",
+      "text": "Reset: rst_n is low up to and including the first rising edge of clk, and high at all times afterwards."
+    },
+    {
+      "by": "Aristotle",
+      "text": "Clock: unconstrained (free). Delays count rising edges of clk. The formal witness uses a regular toggling clock."
+    },
+    {
+      "by": "Aristotle",
+      "text": "Other inputs: no constraints."
+    },
+    {
+      "by": "Aristotle",
+      "text": "Power-on state: no assumption about register values before the reset edge."
+    },
+    {
+      "by": "Aristotle",
+      "text": "disable iff: the assertion is disabled only by rst_n low, exactly as written in the RTL. \"I added no other assumptions.\""
+    },
+    {
+      "by": "scope",
+      "text": "Built from aristotle.f with DEMO_CAP_BUG defined (a deliberately planted bug used as a demonstration of bug-finding). Only R-2 was worked."
+    }
+  ],
+  "not_verified": [
+    "Every other requirement in this variant (not requested)."
+  ],
+  "lean_note": "Spec/Setup.lean and Spec/Property.lean state the property R2_window_cap. A REFUTED verdict comes with a Lean proof of the negation (held by Aristotle) and a Verilator replay (testbench, VCD and log are included in sim/).",
+  "questions": null,
+  "slug": "risk-gate-demo-bug",
+  "project_id": "52a2d626-6da2-4d01-bba2-0e2eb9cf89a7",
+  "url": "https://aristotle.harmonic.fun/projects/52a2d626-6da2-4d01-bba2-0e2eb9cf89a7",
+  "verdict_task_id": "4a0ed38f-adc2-4576-949b-e62da0bed620"
+}
