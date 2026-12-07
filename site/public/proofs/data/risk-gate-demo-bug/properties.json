@@ -1,0 +1,36 @@
+{
+  "project_id": "52a2d626-6da2-4d01-bba2-0e2eb9cf89a7",
+  "declarations": [
+    {
+      "project_id": "52a2d626-6da2-4d01-bba2-0e2eb9cf89a7",
+      "declaration_id": "r2-window-cap",
+      "declaration_type": 1,
+      "source": 2,
+      "name": "risk_gate.R2_window_cap",
+      "status": 2,
+      "failure_reason": null,
+      "evidence": 3,
+      "evidence_message": "Refuted by a formal Lean proof of the negation (internal) and a counterexample: five back-to-back 500000 requests after reset drive `spent` to 2500000. See the testbench and VCD in Artifacts.",
+      "filename": "Spec/Property.lean",
+      "source_file": "risk_gate.sv",
+      "source_line": 75,
+      "source_anchor": "    a_window_cap: assert property (@(posedge clk) disable iff (!rst_n)",
+      "lean_code": "def R2_window_cap : Prop :=\n  \u2200 T : Execution, ClockAssumptions T \u2192 ResetAssumption T \u2192\n    risk_gate.SVA.Formula.a_window_cap T",
+      "description": "R-2 window cap: after `rst_n` is low in the first cycle and high afterwards, with all other inputs arbitrary, the RTL assertion `a_window_cap` holds: at every rising edge of `clk`, `spent <= MAX_WINDOW_SPEND` (2000000).",
+      "artifact_paths": [
+        "sim/tb_r2_window_cap.sv",
+        "sim/r2_window_cap_cex.vcd",
+        "sim/r2_window_cap_replay.log",
+        "sim/README.md"
+      ],
+      "created_at": "2026-12-05T05:02:26.845282+00:00",
+      "last_updated": "2026-12-05T05:05:14.200205+00:00",
+      "unchecked": false,
+      "declaration_type_name": "PROPERTY",
+      "source_name": "USER",
+      "status_name": "REFUTED",
+      "failure_reason_name": null
+    }
+  ],
+  "pagination_key": null
+}

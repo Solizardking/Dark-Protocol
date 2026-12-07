@@ -1,0 +1,18 @@
+{
+  "project_id": "53776146-01eb-4ed0-94dc-333bc86c424c",
+  "project_name": "quick-risk-gate-clean",
+  "url": "https://aristotle.harmonic.fun/projects/53776146-01eb-4ed0-94dc-333bc86c424c",
+  "verdict_task_id": "ebffee30-fb1f-4011-88a9-9b89eed5d1fd",
+  "verdict_task_status": "COMPLETE",
+  "verdict_task_started_at_utc": "2026-12-05T04:56:57.044748+00:00",
+  "verdict_task_last_updated_utc": "2026-12-05T05:26:20.175404+00:00",
+  "all_tasks": [
+    {
+      "agent_task_id": "ebffee30-fb1f-4011-88a9-9b89eed5d1fd",
+      "status": "COMPLETE",
+      "created_at": "2026-12-05T04:56:54.006398+00:00",
+      "last_updated_at": "2026-12-05T05:26:20.175404+00:00"
+    }
+  ],
+  "note_zone": "All timestamps are UTC as returned by the Aristotle API."
+}

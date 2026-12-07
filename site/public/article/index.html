@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dark Protocol: A Year of Building Private Solana — and the Proof We Ran Out of Fuel to Finish</title>
-<meta name="description" content="Dark Protocol is a zero-knowledge privacy pool for Solana, built by the Dark x402 team. This is the story of what we built, how hard we tried to break it, and the machine-checked proof we started with Harmonic's Aristotle — until the credits ran out. We're looking for a sponsor to help us finish it.">
+<title>Dark Protocol: A Year of Building Private Solana — and the First Proof, Landed</title>
+<meta name="description" content="Dark Protocol is a zero-knowledge privacy pool for Solana, built by the Dark x402 team. This is the story of what we built, how hard we tried to break it, and the machine-checked proof we started with Harmonic's Aristotle — which has now produced its first proved property: deposit binding, formally verified under documented assumptions.">
 <style>
   :root{
     --bg:#05060a; --bg2:#0a0c14; --card:#0d1019; --line:#1c2130;
@@ -54,14 +54,6 @@
   footer{border-top:1px solid var(--line);padding:34px 0 54px;color:var(--muted);font-size:13.5px;margin-top:38px}
   footer .row{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
   .fineprint{margin-top:14px;font-size:12.5px;color:#5f6b7f}
-  /* nav links */
-  .navlinks{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13.5px}
-  .navlinks a{color:var(--muted)}
-  .navlinks a:hover{color:var(--green);text-decoration:none}
-  .navlinks a.on{color:var(--text)}
-  .navlinks a.sf{color:var(--green);font-weight:600}
-  .wrap.nav{padding-left:22px;padding-right:22px}
-  @media (max-width:640px){.nav{flex-direction:column;align-items:flex-start;gap:8px}.navlinks{gap:4px 14px}}
 </style>
 </head>
 <body>
@@ -69,7 +61,7 @@
 <header>
   <div class="wrap nav">
     <div class="brand"><span class="dot"></span>DARK&nbsp;PROTOCOL <small>· BY DARKX402</small></div>
-    <nav class="navlinks" aria-label="Site"><a href="/dark-protocol">Protocol</a><a href="/dark-protocol/article" class="on" aria-current="page">The story</a><a href="/dark-protocol/solana-foundation" class="sf">@solanafdn ask</a></nav>
+    <div class="mono">solana · zero-knowledge · formally verified</div>
   </div>
 </header>
 
@@ -77,9 +69,9 @@
 
   <a class="backlink" href="/dark-protocol">← Back to Dark Protocol</a>
 
-  <div class="kicker">The full story · November 19, 2026</div>
-  <h1>Dark Protocol: A Year of Building Private Solana — <span class="grad">and the Proof We Ran Out of Fuel to Finish</span></h1>
-  <p class="standfirst">Dark Protocol is a zero-knowledge privacy pool for Solana, built by the Dark x402 team. This is the story of what we built, how hard we tried to break it, and the machine-checked proof we started with Harmonic's Aristotle — until the credits ran out. We're looking for a sponsor to help us finish it.</p>
+  <div class="kicker">The full story · November 19, 2026 · Updated December 5, 2026</div>
+  <h1>Dark Protocol: A Year of Building Private Solana — <span class="grad">and the First Proof, Landed</span></h1>
+  <p class="standfirst">Dark Protocol is a zero-knowledge privacy pool for Solana, built by the Dark x402 team. This is the story of what we built, how hard we tried to break it, and the machine-checked proof we started with Harmonic's Aristotle — which has now produced its first proved property: deposit binding, formally verified under documented assumptions.</p>
 
   <div class="hero-img"><img src="/dark-protocol/article-hero.webp" alt="A circuit Merkle tree — purple roots rising into green branches — above a black pool holding a single golden note, inside an obsidian vault hall"></div>
   <p class="hero-cap">The pool, the tree, and the note: every deposit a leaf, every withdrawal a proof.</p>
@@ -111,9 +103,19 @@
     <p><strong>Two hours later, the grant was gone — and the run ended OUT_OF_BUDGET with all seven properties unresolved.</strong> Not proved. Not refuted. No counterexamples — the verifier didn't find our code wrong; it ran out of fuel in the middle of proving it right. Formal verification of real cryptography-adjacent Rust is simply expensive: the prover was working through a ~1,760-line program whose correctness leans on Poseidon and Groth16 verification at its boundary. We also have a second pilot fully packaged and paused — eight properties for the on-chain limit orderbook that will settle Dark Percolator trades — which never got to start.</p>
     <p>We publish our status page honestly, and it still says what it said the day we deployed it: <em>verification in progress</em>. We're not going to relabel an unfinished proof as a finished one. That's the whole point of doing this in public.</p>
 
-    <h2>What we're asking</h2>
-    <p><strong>We're looking for a sponsor to fund the Aristotle credits to finish the verification we started.</strong></p>
-    <p>Based on the burn rate we observed, completing the seven Dark Protocol properties plausibly takes a further $1,000–$2,000 in credits — we'd start with the two highest-value properties (deposit binding and conservation of funds) and publish results as they land: proved, refuted with a counterexample we'll fix, or unresolved with the boundary stated plainly. Sponsors get named credit on the protocol page and in the verification report, early access to the full results package, and the knowledge that mainnet privacy on Solana got its proof because they funded it.</p>
+    <h2>Formal verification — first result: deposit binding PROVED (December 5, 2026)</h2>
+    <p>The story above ended with the proof unfinished. It has now moved. A dedicated Aristotle project — <code>dark-protocol-p4-deposit-binding</code> (2180d381-18d6-4ca8-a1d8-6053aa24aae7) — has completed, and the property <code>dark_protocol.deposit.binding</code> (<code>src/lib.rs:130</code>) is <strong>PROVED</strong>: the amount in a deposit is mathematically sealed to the note it creates — the NEW-1 property, now a theorem, not just a test result.</p>
+    <p>The boundary, stated exactly, because the claim only means what the boundary says:</p>
+    <ul>
+      <li>The proof accepts the call-history parts of the property at the level of the calls <code>deposit</code> makes to its callees' stated contracts — each contract call recorded once, in order. (This was the answer given to the run's clarifying question, ID 9bac1e26-4c6e-5e4f-a5d5-ff626fe0284d: option 2.) The PROVED verdict stands under that documented boundary.</li>
+      <li>The verdict comes from the project's final task <code>1da23066</code> (an earlier task in the same project ended with two parts unresolved). It covers the Rust source built in release mode for x86-64 Linux under Harmonic's rustc 1.97.0-nightly semantics. It is <strong>not</strong> a proof about the <code>target_os = "solana"</code> build, whose target-dependent dependency code is covered only by the stated contracts, and <strong>not</strong> a proof about the deployed on-chain artefact.</li>
+      <li><code>sol_poseidon</code> and the alt_bn128 / Groth16 verifier path are stated contracts and assumptions in the specification — they are not proved facts.</li>
+    </ul>
+    <p>So the honest claim is the one we have always used: <strong>deposit binding is formally verified under documented assumptions.</strong> The rest of the protocol is not yet proved, and we are not claiming otherwise. The broader pilot suite — the seven properties from the original <code>dark-protocol-pilot</code> project (4d9bdb7f-7176-492d-9e31-219601fc0f30) — has no verdict: its runs ended without proving or refuting any of its properties. When it lands, its results will be published here the same way: proved, refuted with the counterexample, or unresolved with the boundary stated.</p>
+
+    <h2>What remains</h2>
+    <p><strong>The first proof is in. The rest of the suite has no verdict yet.</strong></p>
+    <p>Deposit binding was the highest-value property — the one that kills the drain — and it is now proved under the boundary above. The remaining pilot properties (conservation of funds, withdraw gating, authority impotence, progress, root-history integrity, and no-UB/no-panics) have no verdict in the original pilot project, and we will publish each result as it lands: proved, refuted with a counterexample we'll fix, or unresolved with the boundary stated plainly. Mainnet stays gated on the full verification record and the MPC ceremony — one proved property, however central, does not open that gate by itself.</p>
 
     <h2>Why it matters beyond one pool</h2>
     <p>Dark Protocol is the settlement core of a family we're bringing to Solana mainnet:</p>
@@ -122,13 +124,13 @@
       <li><strong>Private AI inference</strong> — Dark x402: model calls that run in the dark and are paid for in the dark, over x402.</li>
       <li><strong>Private perpetual trading</strong> — Dark Percolator and Dark Perps: positions the whole world doesn't get to front-run.</li>
     </ul>
-    <p>Every one of those stands on the same foundation: private value movement whose rules are <em>proven</em>, not promised. The pool is built. The ceremony is staged. The proofs are specified, packaged, and waiting on credits.</p>
-    <p><strong>Help us finish what we started.</strong></p>
+    <p>Every one of those stands on the same foundation: private value movement whose rules are <em>proven</em>, not promised. The pool is built. The ceremony is staged. The first proof has landed, and the rest have no verdict yet.</p>
+    <p><strong>Watch this space — the verdicts publish here as they land.</strong></p>
 
     <p class="follow"><strong style="color:var(--text)">Follow the work:</strong> <a href="https://darkx402.com/dark-protocol">darkx402.com/dark-protocol</a> · <a href="https://protocol.darkx402.com">protocol.darkx402.com</a> · X: <a href="https://x.com/0rdlibrary">@0rdlibrary</a> · GitHub: <a href="https://github.com/solizardking">github.com/solizardking</a></p>
 
     <div class="statusbox">
-      <p>Status at publication: Dark Protocol is live on Solana devnet only. Mainnet is gated on completion of the MPC ceremony and the formal verification above. Nothing in this article is a claim that verification has completed — yet.</p>
+      <p>Status at publication (updated December 5, 2026): Dark Protocol is live on Solana devnet only. Mainnet is gated on completion of the MPC ceremony and the remaining formal verification. Deposit binding is formally verified under documented assumptions (see the boundary above); the broader pilot property suite has no verdict.</p>
     </div>
 
   </article>
@@ -138,7 +140,7 @@
       <div><strong style="color:var(--text)">DARK PROTOCOL</strong> · a Dark DeFi project · darkx402.com</div>
       <div class="mono">program (devnet): 2GmpuVGfFVfhiqUWrrhkkWBk3i8TpbTuqyiZNXETA5kL</div>
     </div>
-    <p class="fineprint">Status as of November 19, 2026: live on Solana devnet for testing; formal verification in progress (Aristotle project “dark-protocol-pilot”); mainnet not launched. Nothing on this page is financial advice, and a system being verified is not a guarantee — it is evidence, published so you can weigh it yourself.</p>
+    <p class="fineprint">See also the <a href="/dark-protocol/proofs/">proofs page</a>. Status as of December 5, 2026: live on Solana devnet for testing; deposit binding formally verified under documented assumptions (Aristotle project “dark-protocol-p4-deposit-binding”); the pilot property suite (Aristotle project “dark-protocol-pilot”) has no verdict; mainnet not launched. Nothing on this page is financial advice, and a system being verified is not a guarantee — it is evidence, published so you can weigh it yourself.</p>
   </footer>
 
 </div>

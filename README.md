@@ -117,17 +117,24 @@ The boundary, stated exactly:
   question, ID `9bac1e26-4c6e-5e4f-a5d5-ff626fe0284d`, was answered
   with option 2.) The PROVED verdict stands under that documented
   boundary.
-- The verdict covers the Rust source under Harmonic's rustc
-  1.97.0-nightly semantics. It is **not** a proof about the deployed
-  on-chain artefact.
+- The verdict comes from the project's final task
+  `1da23066-b7d3-4566-b10e-2ae7218a901d` (COMPLETE). An earlier
+  task in the same project, `26917e95`, ended COMPLETE_WITH_ERRORS
+  with two parts unresolved.
+- The verdict covers the Rust source built in release mode for
+  x86-64 Linux under Harmonic's rustc 1.97.0-nightly semantics.
+  It is **not** a proof about the `target_os = "solana"` build (its
+  target-dependent dependency code is covered only by the stated
+  contracts) and **not** a proof about the deployed on-chain artefact.
 - `sol_poseidon` and the alt_bn128 / Groth16 verifier path are stated
   contracts and assumptions in the specification — not proved facts.
 
 The claim, exactly: **deposit binding is formally verified under
 documented assumptions.** The broader pilot suite (project
 `dark-protocol-pilot`, `4d9bdb7f-7176-492d-9e31-219601fc0f30`) is
-still being verified — its continuation run is in progress and has
-produced no verdicts yet.
+a separate track: its runs have ended (latest task `1823f67b`,
+COMPLETE_WITH_ERRORS) with all seven of its properties unresolved (API: FAILED / INCOMPLETE),
+so it has produced no verdicts.
 
 ### Formal verification — Certora track (2026-11-24)
 
@@ -342,8 +349,10 @@ SAS program used by the agent package:
 We're asking the Solana Foundation for formal-verification credits. The page is at
 [protocol.darkx402.com/solana-foundation](https://protocol.darkx402.com/solana-foundation),
 and the full scope (components, properties, candidate tooling, sources) is in
-[docs/FORMAL_VERIFICATION.md](docs/FORMAL_VERIFICATION.md). No property is proved yet. The site
-source and Worker are in [`site/`](site/README.md).
+[docs/FORMAL_VERIFICATION.md](docs/FORMAL_VERIFICATION.md). One property is proved: deposit
+binding (`dark_protocol.deposit.binding`), under stated assumptions. The other pilot properties
+have no verdict. The site source and Worker are in [`site/`](site/README.md), and the results
+bundle and explorer are in [`proofs/`](proofs/README.md) and [`web/proofs/`](web/proofs/README.md).
 
 ---
 

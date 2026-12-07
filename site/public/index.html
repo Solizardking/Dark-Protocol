@@ -81,14 +81,6 @@
   footer{border-top:1px solid var(--line);padding:34px 0 54px;color:var(--muted);font-size:13.5px}
   footer .row{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
   .fineprint{margin-top:14px;font-size:12.5px;color:#5f6b7f}
-  /* nav links */
-  .navlinks{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13.5px}
-  .navlinks a{color:var(--muted)}
-  .navlinks a:hover{color:var(--green);text-decoration:none}
-  .navlinks a.on{color:var(--text)}
-  .navlinks a.sf{color:var(--green);font-weight:600}
-  .wrap.nav{padding-left:22px;padding-right:22px}
-  @media (max-width:640px){.nav{flex-direction:column;align-items:flex-start;gap:8px}.navlinks{gap:4px 14px}}
 </style>
 </head>
 <body>
@@ -96,7 +88,7 @@
 <header>
   <div class="wrap nav">
     <div class="brand"><span class="dot"></span>DARK&nbsp;PROTOCOL <small>· BY DARKX402</small></div>
-    <nav class="navlinks" aria-label="Site"><a href="/dark-protocol" class="on" aria-current="page">Protocol</a><a href="/dark-protocol/article">The story</a><a href="/dark-protocol/solana-foundation" class="sf">@solanafdn ask</a></nav>
+    <div class="mono">solana · zero-knowledge · formally verified</div>
   </div>
 </header>
 
@@ -109,7 +101,9 @@
     <p class="lede">Dark Protocol lets you deposit SOL into a shared pool and withdraw it to a fresh wallet — with no public link between the two. And because a privacy pool is only worth using if its rules can't be bent, we're having the code <strong style="color:var(--text)">formally verified</strong>: machine-checked proof that the rules hold for <em>every</em> possible action, not just the ones we thought to test.</p>
     <div class="pills">
       <span class="pill"><span class="s s-green"></span>Live on Solana <strong>devnet</strong> (test network)</span>
-      <span class="pill"><span class="s s-amber"></span>Formal verification — <strong>in progress</strong></span>
+      <span class="pill"><span class="s s-green"></span>Deposit binding — <strong>formally verified</strong> under documented assumptions</span>
+      <span class="pill"><span class="s s-amber"></span>Promises 1, 2, 4, 5, 6 and the zeroth — <strong>no verdict yet</strong></span>
+      <span class="pill"><span class="s s-grey"></span><a href="/dark-protocol/proofs/">Proofs page →</a></span>
       <span class="pill"><span class="s s-grey"></span>Mainnet — <strong>not launched yet</strong></span>
     </div>
   </div>
@@ -117,20 +111,10 @@
   <!-- ARTICLE CARD -->
   <section style="border-top:none;padding-top:6px">
     <div class="card" style="border-left:3px solid var(--green);background:linear-gradient(90deg,rgba(20,241,149,.06),transparent 65%)">
-      <div style="font-size:11px;letter-spacing:.24em;color:var(--green);text-transform:uppercase;margin-bottom:8px">New · The full story</div>
-      <h3 style="font-size:21px;line-height:1.3;margin-bottom:8px"><a href="/dark-protocol/article" style="color:var(--text)">Dark Protocol: A Year of Building Private Solana — and the Proof We Ran Out of Fuel to Finish</a></h3>
-      <p style="margin-bottom:12px">How we built it, how we tried to break it, and the formal verification we're seeking sponsorship to finish.</p>
+      <div style="font-size:11px;letter-spacing:.24em;color:var(--green);text-transform:uppercase;margin-bottom:8px">Updated · The full story</div>
+      <h3 style="font-size:21px;line-height:1.3;margin-bottom:8px"><a href="/dark-protocol/article" style="color:var(--text)">Dark Protocol: A Year of Building Private Solana — and the First Proof, Landed</a></h3>
+      <p style="margin-bottom:12px">How we built it, how we tried to break it — and the first machine-checked proof, landed: deposit binding, formally verified under documented assumptions.</p>
       <a href="/dark-protocol/article" style="font-weight:600">Read the article →</a>
-    </div>
-  </section>
-
-  <!-- SOLANA FOUNDATION ASK -->
-  <section style="border-top:none;padding-top:0">
-    <div class="card" style="border-left:3px solid var(--purple);background:linear-gradient(90deg,rgba(153,69,255,.10),transparent 65%)">
-      <div style="font-size:11px;letter-spacing:.24em;color:var(--purple);text-transform:uppercase;margin-bottom:8px">Open request · @solanafdn</div>
-      <h3 style="font-size:21px;line-height:1.3;margin-bottom:8px"><a href="/dark-protocol/solana-foundation" style="color:var(--text)">Help us formally verify private Solana</a></h3>
-      <p style="margin-bottom:12px">We're asking the Solana Foundation for formal-verification credits for our privacy pool, ZK circuit, and TEE-gated confidential compute. Every result will be published openly. Also: we're integrating Helius Privacy Rings and Crossmint.</p>
-      <a href="/dark-protocol/solana-foundation" style="font-weight:600">Read the request →</a>
     </div>
   </section>
 
@@ -153,7 +137,10 @@
     <h2><span class="num">02</span>Testing checks examples. Proof checks everything.</h2>
     <p class="sub">Most software is tested: you try a few thousand scenarios and check the right thing happens. That catches a lot — but an attacker only needs the <em>one</em> scenario nobody tried.</p>
     <p><strong>Formal verification</strong> is different. A specialised system reads the actual program code and tries to <em>prove</em>, mathematically, that a rule holds for <strong>every possible sequence of actions, in any order, with any amounts</strong> — the way you'd prove a theorem about all numbers, not just the ones you tested. If it can't prove a rule, it doesn't shrug: it produces a <strong>concrete counterexample</strong> — an exact recipe of steps that breaks the rule — so the bug can be fixed and the proof run again.</p>
-    <p>On <strong>November 18, 2026</strong>, we submitted the Dark Protocol program to <strong>Aristotle</strong>, a formal-verification system built by <strong>Harmonic</strong>, under a project named <span class="mono">dark-protocol-pilot</span>. The run is in progress now. When it finishes, we will publish the results on this page <strong>either way</strong> — proved, or refuted with the counterexample.</p>
+    <p>On <strong>November 18, 2026</strong>, we submitted the Dark Protocol program to <strong>Aristotle</strong>, a formal-verification system built by <strong>Harmonic</strong>, under a project named <span class="mono">dark-protocol-pilot</span>. Here is where it stands, exactly as Aristotle returned it.</p>
+    <p><strong>Promise 3, the amount is sealed to the note: PROVED, under stated assumptions.</strong> A dedicated Aristotle project, <span class="mono">dark-protocol-p4-deposit-binding</span> (<span class="mono">2180d381-18d6-4ca8-a1d8-6053aa24aae7</span>), returned this verdict in its final task <span class="mono">1da23066</span>. The proof covers the Rust source built in release mode for x86-64 Linux. It treats the pool's hashing, the proof-checker and a few library functions as stated contracts, and it accepts the "exactly once, in this order" parts of the property at the level of the calls the deposit makes to those contracts. <strong>It does not cover the <span class="mono">target_os = "solana"</span> build</strong> (its target-dependent dependency code is covered only by those stated contracts), <strong>the bodies of the dependency libraries</strong> (anchor-lang, solana-poseidon, ark-ff/ark-bn254, groth16-solana and the Rust standard-library functions <span class="mono">deposit</span> uses), or <strong>the deployed on-chain binary</strong>. A smaller piece of the same promise, the encoding of the deposit amount by <span class="mono">amount_to_field</span>, is also proved on its own; a separate property about that function always returning is unresolved, which is not a verdict.</p>
+    <p><strong>The other promises have no verdict.</strong> The pilot project's runs ended without proving or refuting them. That means unfinished, not safe and not broken. When any of them returns, we will publish it here <strong>either way</strong> — proved, or refuted with the counterexample.</p>
+    <p>Every verdict, assumption, Aristotle summary and specification file is on the <a href="/dark-protocol/proofs/">proofs page</a>. The page labels each result exactly as Aristotle returned it.</p>
   </section>
 
   <!-- THE SIX PROMISES -->
@@ -214,9 +201,19 @@
       <p>Deposits, withdrawals, a withdrawal through a relayer, a replay attack (spending the same note twice — rejected), a tampered amount (rejected), and the 1-lamport drain attempt (failed, as designed). Every result matched the ledger to the lamport.</p>
     </div></div>
 
-    <div class="step"><div class="tag"><span class="live">IN PROGRESS</span></div><div>
+    <div class="step"><div class="tag"><span class="live">NO VERDICT</span></div><div>
       <h3>Formal verification — Aristotle pilot</h3>
-      <p>The six promises above, submitted November 18, 2026. Results will be posted here when the run completes, including anything it refutes.</p>
+      <p>The six promises above, submitted November 18, 2026. The pilot project's runs have ended without a verdict on any of its seven properties. No verdict is not a finding about the program. Results will be posted here either way, including anything it refutes.</p>
+    </div></div>
+
+    <div class="step"><div class="tag"><span class="done">PROVED</span></div><div>
+      <h3>First proof landed — deposit binding (December 5, 2026)</h3>
+      <p>A dedicated Aristotle project (<span class="mono">dark-protocol-p4-deposit-binding</span>) has completed: the property <span class="mono">dark_protocol.deposit.binding</span> (<span class="mono">src/lib.rs:130</span>) is <strong>PROVED</strong> — the amount in a deposit is mathematically sealed to the note it creates. The boundary, in full: the proof accepts the call-history parts of the property at the level of the calls <span class="mono">deposit</span> makes to its callees' stated contracts (each contract call recorded once, in order — the answer given to the run's clarifying question, ID 9bac1e26-4c6e-5e4f-a5d5-ff626fe0284d); the verdict comes from the project's final task <span class="mono">1da23066</span> (an earlier task in the same project ended with two parts unresolved); the verdict covers the Rust source built in release mode for x86-64 Linux under Harmonic's rustc 1.97.0-nightly semantics, <strong>not</strong> the <span class="mono">target_os = "solana"</span> build and <strong>not</strong> the deployed on-chain artefact; and <span class="mono">sol_poseidon</span> and the alt_bn128 / Groth16 verifier path are stated contracts and assumptions, not proved facts. The claim, exactly: deposit binding is <strong>formally verified under documented assumptions</strong>. The broader pilot suite has no verdict: its runs ended without proving or refuting any of its properties. Full record in the <a href="/dark-protocol/article">article</a> and on the <a href="/dark-protocol/proofs/">proofs page</a>.</p>
+    </div></div>
+
+    <div class="step"><div class="tag"><span class="live">IN PROGRESS</span></div><div>
+      <h3>A second, independent check — Certora (November 24, 2026)</h3>
+      <p>One verifier is a thin thing to stand on, so the same promises have now been written as <strong>37 machine-checkable rules</strong> for a second, independent system — the <strong>Certora Prover</strong>, which works from the compiled program rather than the source code. The rule set is written, and it compiles cleanly under Certora's Solana toolchain — under six assumptions stated in the open (two building blocks, the pool's hashing and the proof-checker itself, are treated as trusted summaries rather than re-proved — the same honesty rule as the Aristotle spec). Before any proof run, we also closed a gap most projects skip: we downloaded the program actually running on the test network back from Solana and compared it with a fresh build of the published code, instruction by instruction — <strong>30,218 instructions, zero differences</strong>; the only difference anywhere is built-in file-path labels. So when results come, they will describe the deployed program, not just the source. <strong>The first proof run has now been submitted — and it returned no verdicts.</strong> The run — promise 3, the amount sealed to the note — went to the prover on November 24, 2026, but the prover's own tooling stopped at a size limit in how it reads the program, before it could judge a single rule: two parts of the program are larger than the frame limit its reader accepts — the caution flagged here earlier, now met in practice. No rule was proved and none was refuted: a limit of the tooling, not a finding about the program, so nothing above is a proof of anything yet. We are working the limit with Certora, and the remaining promises are queued behind it. The full record is public in the <a href="https://github.com/Solizardking/dark-protocol">project repository</a>.</p>
     </div></div>
 
     <div class="step"><div class="tag"><span class="live">IN PROGRESS</span></div><div>
@@ -231,7 +228,7 @@
     <div class="honest">
       <h3>Honest limits, on purpose</h3>
       <ul>
-        <li><strong>It's not finished.</strong> The run is in progress. Until results are published here, "formally verified" describes the process we've started — not a result we've received.</li>
+        <li><strong>One property is proved; the suite is not finished.</strong> Deposit binding is proved under the documented assumptions stated above. The remaining pilot properties have no verdict, and until a result is published here, no other part of the protocol should be described as formally verified.</li>
         <li><strong>It verifies the program, not the privacy circuit.</strong> The zero-knowledge circuit's soundness rests on the setup ceremony (above) and the audit trail — a different layer, checked a different way.</li>
         <li><strong>Two steps are taken on stated assumptions.</strong> The specification says openly that the proof treats the pool's hashing and the proof-checker itself as trusted building blocks, and says exactly where. If the verifier can only prove a promise <em>under</em> those assumptions, the result will say so — that's a feature, not fine print.</li>
         <li><strong>It says nothing about speed or cost.</strong> A separate failure class — operations too expensive to fit in a transaction — is handled by measurement and rehearsal, not proof. (It bit us once, on the test network, and the fix is part of why the rehearsal mattered.)</li>
@@ -258,7 +255,7 @@
       <div><strong style="color:var(--text)">DARK PROTOCOL</strong> · a Dark DeFi project · darkx402.com</div>
       <div class="mono">program (devnet): 2GmpuVGfFVfhiqUWrrhkkWBk3i8TpbTuqyiZNXETA5kL</div>
     </div>
-    <p class="fineprint">Status as of November 18, 2026: live on Solana devnet for testing; formal verification in progress (Aristotle project “dark-protocol-pilot”); mainnet not launched. Nothing on this page is financial advice, and a system being verified is not a guarantee — it is evidence, published so you can weigh it yourself.</p>
+    <p class="fineprint">Status as of December 5, 2026: live on Solana devnet for testing; deposit binding formally verified under documented assumptions (Aristotle project “dark-protocol-p4-deposit-binding”); the pilot property suite (Aristotle project “dark-protocol-pilot”) has no verdict; mainnet not launched. Nothing on this page is financial advice, and a system being verified is not a guarantee — it is evidence, published so you can weigh it yourself.</p>
   </footer>
 
 </div>

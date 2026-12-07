@@ -1,0 +1,60 @@
+{
+  "project_id": "53776146-01eb-4ed0-94dc-333bc86c424c",
+  "task": {
+    "project_id": "53776146-01eb-4ed0-94dc-333bc86c424c",
+    "agent_task_id": "ebffee30-fb1f-4011-88a9-9b89eed5d1fd",
+    "status": "COMPLETE",
+    "budget_failure_reason": null,
+    "created_at": "2026-12-05T04:56:54.006398+00:00",
+    "last_updated_at": "2026-12-05T05:26:20.175404+00:00",
+    "started_at": "2026-12-05T04:56:57.044748+00:00",
+    "percent_complete": null,
+    "file_name": "risk_gate.tar.gz",
+    "description": "# Formally verify `risk_gate` (rtl: `risk_gate....",
+    "output_summary": "## `risk_gate` (default parameters: W=32, MAX_NOTIONAL=500000, MAX_WINDOW_SPEND=2000000, MAX_LOSS=1000000)\n\nEverything below is formally proved in Lean against the unmodified [`risk_gate.sv`](risk_gate.sv), elaborated with `aristotle.f`. That filelist does not define `DEMO_CAP_BUG`, so the result applies to the default build only. The formal statements are in the published `Spec/Setup.lean` and `Spec/Property.lean`.\n\n**Assumptions I added:**\n- **Clock:** none. `clk` is left free, meaning it may even stop. All of the requirements are safety properties (none waits an unbounded time), so these results also hold for a free-running or fair clock. The cover is shown under the stronger condition that `clk` keeps rising forever.\n- **Reset:** your reset assumption is used for the three assertions, the cover, R-1, R-2, R-5 and R-6. It says `rst_n` is low at every point up to and including the first rising edge of `clk` (that edge is the reset edge) and high at every point after it.\n- **Power-up:** register values before the reset edge are arbitrary. All other inputs are arbitrary on every cycle.\n- **R-1, R-2, R-5, R-6 checked only where `rst_n` is high:** at the reset edge the registers still hold power-up values, and reset overrides everything. This is the same effect as `disable iff (!rst_n)`.\n- **R-3, R-4, R-7 need no reset assumption:** they are proved for any `rst_n` waveform, including reset being asserted again later.\n- **Timing:** \"next edge\" means the next rising edge of `clk`. Delays count rising edges of `clk`.\n\n### Assertions and cover in `risk_gate.sv`\n- [`a_window_cap`](risk_gate.sv#L75-L76): **proved.**\n- [`a_trade_cap`](risk_gate.sv#L78-L79): **proved.**\n- [`a_tripped_blocks`](risk_gate.sv#L81-L82): **proved.**\n- [`c_can_trip`](risk_gate.sv#L84-L85): **reachable (proved).** Witness: after the reset edge, one edge with `loss_valid`=1, `loss_amt`=1000000 and `owner_reset`=0; `tripped` rises at the following edge.\n\n### Requirements\n- **R-1 trade cap: proved.** At every point after reset (in particular every rising edge), if `grant` is 1 then `grant_amt` is nonzero and at most 500000.\n- **R-2 window cap: proved.** At every point after reset, `spent` \u2264 2000000, for any sequence of requests and `window_tick`s.\n- **R-3 breaker blocks: proved.** If `tripped`=1 and `rst_n`=1 at a rising edge, then `grant`=0 at the next rising edge.\n- **R-4 breaker sticks: proved.** Once `tripped` is 1 it stays 1 at every later point, until a rising edge where `owner_reset`=1 or `rst_n`=0.\n- **R-5 breaker trips: proved.** At a rising edge after reset with `loss_valid`=1, `owner_reset`=0 and `loss_total + loss_amt \u2265 1000000` (exact sum, no wrap-around), `tripped`=1 at the next rising edge.\n- **R-6 grant is exact: proved for one reading, refuted for another.** Your text says \"window spend\", and it can be read two ways:\n  - **Proved, window spend = 0 when `window_tick` is high, otherwise `spent`** (what the RTL does with `spent_base`, [line 33](risk_gate.sv#L33)). At a rising edge after reset, `grant` is 1 at the next rising edge exactly when `req_valid`=1, `tripped`=0, `req_notional` is nonzero and \u2264 500000, and window spend + `req_notional` \u2264 2000000.\n  - **Refuted, window spend = the `spent` output itself.** Counterexample:\n    - Four grants of 500000 bring `spent` to 2000000.\n    - Then a valid 500000 request arrives with `window_tick`=1.\n    - The design grants it, because a new window starts, although `spent + req_notional` = 2500000.\n    - Evidence: a Lean proof that this reading is false, plus a replay of the same inputs on the unmodified RTL, which printed `CONFIRMED`. Files: sim/r6_spent_output/tb_r6_spent_output.sv, sim/r6_spent_output/r6_spent_output.vcd, sim/r6_spent_output/README.md (command line and edge-by-edge table).\n    - This is a difference in how the requirement is read, not a hardware bug.\n- **R-7 no-wrap loss: proved.** Between any two points, `loss_total` (unsigned) does not decrease unless a rising edge in between has `owner_reset`=1 or `rst_n`=0. The saturating add on [line 68](risk_gate.sv#L68) never wraps.\n\nR-6 under the window-spend reading is the only counterexample I found. No other property failed, so there are no other testbenches.\n\n### Proof coverage\nThe properties together cover all of `risk_gate.sv`, 100% combined. Per property:\n- **R-6: 90%.** Only the loss sum ([line 49](risk_gate.sv#L49)) is not covered.\n- **R-1, R-2, R-3, R-5, `a_window_cap`, `a_trade_cap`: 60% each.**\n  - R-1, R-2 and both cap assertions leave out the loss/breaker logic ([line 49](risk_gate.sv#L49), [lines 63\u201370](risk_gate.sv#L63-L70)) and `spent_sum` ([line 36](risk_gate.sv#L36)).\n  - R-3 leaves out the window-spend datapath ([lines 33\u201341](risk_gate.sv#L33-L41)) and the loss sum.\n  - R-5 leaves out the grant path ([lines 33\u201346](risk_gate.sv#L33-L46)).\n- **R-7: 20%.** Only the loss accumulator is covered.\n- **`a_tripped_blocks`: 20%.** The spend and loss datapaths ([lines 33\u201341](risk_gate.sv#L33-L41), [lines 54\u201370](risk_gate.sv#L54-L70)) are not covered.\n- **R-4: 10%.** Only the `tripped` register is covered.\n- **`c_can_trip` cover: 0%.**\n\n### Open questions\nI asked you two questions and received no answer.\n1. **Which meaning of \"window spend\" you intended for R-6.** I proved R-6 under one reading and refuted it under the other, so either answer is already settled and nothing is blocked.\n2. **Whether checking R-1, R-2, R-5 and R-6 only at edges where `rst_n` is high is acceptable, and whether you also want the `DEMO_CAP_BUG` variant verified.** I used the first convention described above and verified only the default build. If you reply asking for the `DEMO_CAP_BUG` variant, I will verify it next.",
+    "read_only": false,
+    "budget_failure_reason_name": null
+  },
+  "questions": [
+    {
+      "question_id": "7f6fe04b-c153-5d85-b3af-04bbf5707522",
+      "event_id": "73d0bba7-90ad-5e0c-9db6-cf4ba05a79ce",
+      "project_id": "53776146-01eb-4ed0-94dc-333bc86c424c",
+      "agent_task_id": "ebffee30-fb1f-4011-88a9-9b89eed5d1fd",
+      "content": "R-6 (\"grant is exact\") refers to \"the window spend plus `req_notional`\". On a cycle where `window_tick` is high, `risk_gate.sv` starts a new window, so the spend it checks is 0 (`spent_base`), not the current `spent` value. Which meaning do you want for R-6? (If you mean the `spent` output itself, R-6 fails whenever `window_tick` is high, `spent + req_notional > MAX_WINDOW_SPEND` and the request is otherwise valid, because the RTL grants it.) If I don't hear back, I will formalize both readings and report each one separately.",
+      "suggestions": [
+        "Window spend after the tick: 0 when window_tick is high, otherwise spent (what the RTL does)",
+        "Literally the spent output value",
+        "Check both readings and report each"
+      ],
+      "response": null,
+      "created_at": "2026-12-05T05:00:57.595499+00:00",
+      "updated_at": "2026-12-05T05:20:25.152623+00:00",
+      "blocking_since": null,
+      "ever_awaited": true,
+      "answered_at": null,
+      "ignored_at": null,
+      "state": "UNANSWERED"
+    },
+    {
+      "question_id": "c4090bed-1433-59e8-a22b-e63a647b2eaf",
+      "event_id": "85309921-0d7f-52ce-a28d-fb8b00bd3cad",
+      "project_id": "53776146-01eb-4ed0-94dc-333bc86c424c",
+      "agent_task_id": "ebffee30-fb1f-4011-88a9-9b89eed5d1fd",
+      "content": "Reset handling for R-1, R-2, R-5 and R-6: under your assumption (`rst_n` low in the first cycle, high afterwards), the first rising edge of `clk` is a reset edge. At that edge `grant`/`grant_amt` still hold their power-up values, and the reset forces `grant` and `tripped` low at the next edge no matter what the other inputs are. So I plan to check these four properties only at rising edges where `rst_n` is high, like `disable iff (!rst_n)`. R-3, R-4 and R-7 I will prove for any `rst_n` waveform, including reset being asserted again later. Separately, `aristotle.f` does not define `DEMO_CAP_BUG`, so only the default build will be verified. Is this OK?",
+      "suggestions": [
+        "Yes, that is what I meant",
+        "Yes, and also verify the DEMO_CAP_BUG variant",
+        "No (please explain)"
+      ],
+      "response": null,
+      "created_at": "2026-12-05T05:00:57.641568+00:00",
+      "updated_at": "2026-12-05T05:20:25.152623+00:00",
+      "blocking_since": null,
+      "ever_awaited": true,
+      "answered_at": null,
+      "ignored_at": null,
+      "state": "UNANSWERED"
+    }
+  ]
+}

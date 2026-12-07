@@ -1,0 +1,18 @@
+{
+  "project_id": "52a2d626-6da2-4d01-bba2-0e2eb9cf89a7",
+  "project_name": "quick-risk-gate-demo-bug",
+  "url": "https://aristotle.harmonic.fun/projects/52a2d626-6da2-4d01-bba2-0e2eb9cf89a7",
+  "verdict_task_id": "4a0ed38f-adc2-4576-949b-e62da0bed620",
+  "verdict_task_status": "COMPLETE",
+  "verdict_task_started_at_utc": "2026-12-05T04:56:59.012967+00:00",
+  "verdict_task_last_updated_utc": "2026-12-05T05:09:45.548945+00:00",
+  "all_tasks": [
+    {
+      "agent_task_id": "4a0ed38f-adc2-4576-949b-e62da0bed620",
+      "status": "COMPLETE",
+      "created_at": "2026-12-05T04:56:56.898020+00:00",
+      "last_updated_at": "2026-12-05T05:09:45.548945+00:00"
+    }
+  ],
+  "note_zone": "All timestamps are UTC as returned by the Aristotle API."
+}
