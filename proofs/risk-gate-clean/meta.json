@@ -1,0 +1,62 @@
+{
+  "title": "risk_gate (default build): requirements R-1 to R-7",
+  "program": "risk_gate.sv (hardware risk gate, default parameters W=32, MAX_NOTIONAL=500000, MAX_WINDOW_SPEND=2000000, MAX_LOSS=1000000)",
+  "source": {
+    "repo": "https://github.com/Solizardking/aristotle-agent",
+    "path": "hw/risk_gate.sv",
+    "commit": "a71db20 (origin/main at assembly time; file introduced earlier, byte-identical)",
+    "note": "sha256 f5579c5a75e90a214dc7610ce4b3e379c1b6d0184312c3b561e811f1262d58c0, identical to the file Aristotle checked."
+  },
+  "recheck_kind": "spec-compiles",
+  "spec_file": "spec/risk_gate_spec.md",
+  "lean_files": [
+    "lean/Spec/Setup.lean",
+    "lean/Spec/Property.lean",
+    "lean/AristotleHWOut/Public/riskgate.lean",
+    "lean/AristotleHWOut/Public/SVA_riskgate.lean",
+    "lean/AristotleHWOut/Public/SVATheorems.lean"
+  ],
+  "assumptions": [
+    {
+      "by": "Aristotle",
+      "text": "Clock: none. clk is left free, meaning it may even stop. All requirements are safety properties, so results also hold for a free-running or fair clock. The cover is shown under the stronger condition that clk keeps rising forever."
+    },
+    {
+      "by": "Aristotle",
+      "text": "Reset: rst_n is low at every point up to and including the first rising edge of clk (the reset edge) and high at every point after it. Used for the three assertions, the cover, R-1, R-2, R-5 and R-6."
+    },
+    {
+      "by": "Aristotle",
+      "text": "Power-up: register values before the reset edge are arbitrary. All other inputs are arbitrary on every cycle."
+    },
+    {
+      "by": "Aristotle",
+      "text": "R-1, R-2, R-5, R-6 are checked only at points where rst_n is high (same effect as disable iff (!rst_n))."
+    },
+    {
+      "by": "Aristotle",
+      "text": "R-3, R-4, R-7 need no reset assumption: proved for any rst_n waveform."
+    },
+    {
+      "by": "Aristotle",
+      "text": "Timing: \"next edge\" means the next rising edge of clk. Delays count rising edges of clk."
+    },
+    {
+      "by": "scope",
+      "text": "Default build only. aristotle.f does not define DEMO_CAP_BUG, so the DEMO_CAP_BUG variant is not covered by this project (see risk-gate-demo-bug)."
+    }
+  ],
+  "not_verified": [
+    "Anything outside the default build of risk_gate.sv.",
+    "Two of Aristotle's questions to the owner are unanswered; Aristotle proceeded with the conventions stated above."
+  ],
+  "lean_note": "Spec/Setup.lean and Spec/Property.lean state the properties. They are statements (definitions); the proofs are held by Aristotle and are not in the download.",
+  "questions": "questions.json",
+  "verdict_notes": {
+    "RiskGate.R6_grant_exact_spent_output": "REFUTED under one reading of \"window spend\" (the literal spent output). Aristotle states this is a difference in how the requirement is read, not a hardware bug. R6_grant_exact (window spend = 0 when window_tick is high, otherwise spent; what the RTL does) is PROVED."
+  },
+  "slug": "risk-gate-clean",
+  "project_id": "53776146-01eb-4ed0-94dc-333bc86c424c",
+  "url": "https://aristotle.harmonic.fun/projects/53776146-01eb-4ed0-94dc-333bc86c424c",
+  "verdict_task_id": "ebffee30-fb1f-4011-88a9-9b89eed5d1fd"
+}
