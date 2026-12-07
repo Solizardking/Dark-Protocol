@@ -63,8 +63,8 @@ test("page covers every required section", () => {
 });
 
 test("home and article link to the new page", () => {
-  assert.match(read("index.html"), /<a href="\/dark-protocol\/solana-foundation" style="font-weight:600">Read the request/);
-  assert.match(read("article/index.html"), /href="\/dark-protocol\/solana-foundation"/);
+  // The live home and article pages have no Solana Foundation card (synced from live, December 2026).
+  assert.match(read("quantum/index.html"), /href="\/dark-protocol\/solana-foundation"/);
 });
 
 test("no unsupported claims on the new page", () => {
@@ -85,4 +85,36 @@ test("served pages carry no Cloudflare edge injections", () => {
     assert.ok(!s.includes("__CF$cv$params") && !s.includes(".webmcp/bridge.js"), p);
   }
   assert.ok(existsSync(join(pub, "article-hero.webp")));
+});
+
+test("proofs explorer is served at /proofs (both hosts) and only for known file types", async () => {
+  assert.equal(resolvePath("/proofs/").asset, "/proofs/index.html");
+  assert.equal(resolvePath("/dark-protocol/proofs/").asset, "/proofs/index.html");
+  assert.equal(resolvePath("/proofs/proofs.json").asset, "/proofs/proofs.json");
+  assert.equal(resolvePath("/dark-protocol/proofs/data/p4-deposit-binding/SUMMARY.verbatim.md").asset, "/proofs/data/p4-deposit-binding/SUMMARY.verbatim.md");
+  assert.equal(resolvePath("/proofs/data/amount-to-field/lean/lean-toolchain").asset, "/proofs/data/amount-to-field/lean/lean-toolchain");
+  assert.equal(resolvePath("/proofs/secret.env").status, 404);
+  assert.equal(resolvePath("/proofsx").status, 404);
+  assert.ok(existsSync(join(pub, "proofs/index.html")), "run npm run proofs:build");
+  assert.ok(existsSync(join(pub, "proofs/proofs.json")));
+});
+
+test("/proofs without a trailing slash redirects to /proofs/", async () => {
+  const env = { ASSETS: { fetch: async () => new Response("x") } };
+  for (const u of ["https://protocol.darkx402.com/proofs", "https://darkx402.com/dark-protocol/proofs"]) {
+    const r = await worker.fetch(new Request(u), env);
+    assert.equal(r.status, 308);
+    assert.equal(new URL(r.headers.get("location")).pathname, new URL(u).pathname + "/");
+  }
+  const ok = await worker.fetch(new Request("https://protocol.darkx402.com/proofs/"), env);
+  assert.equal(ok.status, 200);
+});
+
+test("home page states the exact promise-3 verdict and links to the proofs page", () => {
+  const home = read("index.html");
+  assert.match(home, /Promise 3, the amount is sealed to the note: PROVED, under stated assumptions/);
+  assert.match(home, /1da23066/);
+  assert.match(home, /target_os = "solana"/);
+  assert.match(home, /href="\/dark-protocol\/proofs\/"/);
+  assert.doesNotMatch(home, /The run is in progress now/);
 });

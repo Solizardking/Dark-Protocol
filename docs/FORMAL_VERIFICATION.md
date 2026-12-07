@@ -120,7 +120,7 @@ Neither is a partnership or an endorsement.
 
 ## 7. Limits
 
-- No property is proved yet.
+- One property is proved: deposit binding (`dark_protocol.deposit.binding`), under stated assumptions (Aristotle project `dark-protocol-p4-deposit-binding`, final task `1da23066`). The other pilot properties have no verdict.
 - Formal verification proves stated properties under stated assumptions. It isn't a blanket guarantee.
 - Dark Protocol is devnet-only. Mainnet waits for the MPC ceremony and these results.
 

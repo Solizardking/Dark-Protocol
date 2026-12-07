@@ -7,10 +7,11 @@ Static pages for Dark Protocol, served by the Cloudflare Worker `dark-protocol-p
 | `protocol.darkx402.com/` · `darkx402.com/dark-protocol` | `public/index.html` |
 | `/article` · `/dark-protocol/article` | `public/article/index.html` |
 | `/solana-foundation` (alias `/verification`), with or without `/dark-protocol` | `public/solana-foundation/index.html` |
+| `/proofs/` · `/dark-protocol/proofs/` (a missing trailing slash redirects, 308) | `public/proofs/index.html` (built from `../web/proofs`) |
 
 `worker.js` strips a leading `/dark-protocol`, so both hosts serve the same pages. `public/index.html`
-and `public/article/index.html` mirror what was live on 2026-11-19, with Cloudflare's edge-injected
-scripts removed. Cloudflare adds those back at the edge.
+and `public/article/index.html` mirror what was live on protocol.darkx402.com on 2026-12-07 (the
+live pages as updated on December 5), with Cloudflare's edge-injected scripts removed. Cloudflare adds those back at the edge.
 
 ## Check and preview
 
@@ -50,3 +51,11 @@ byte-identical in both places. The deployable Worker is the `worker.js`
 above, serving `public/` via the ASSETS binding — `build_worker.py` built
 the previous embedded bundle and is kept for reference, along with its
 deployment log.
+
+## Proofs explorer at /proofs
+
+`npm run proofs:build` installs and builds `../web/proofs` (Vite + React) and copies the build to
+`public/proofs/`. The built files are committed so a deploy needs no extra step. Rebuild and commit
+them whenever `proofs/` or `web/proofs/` changes. `worker.js` serves `/proofs/` and the files under
+it (only known file types) and redirects `/proofs` to `/proofs/`, because the explorer uses relative
+asset and data URLs.

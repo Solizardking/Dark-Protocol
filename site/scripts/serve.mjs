@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import worker from "../worker.js";
 
 const pub = join(dirname(fileURLToPath(import.meta.url)), "..", "public");
-const TYPES = { ".html": "text/html; charset=utf-8", ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml", ".txt": "text/plain" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml", ".txt": "text/plain", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8", ".md": "text/plain; charset=utf-8", ".lean": "text/plain; charset=utf-8" };
 const env = {
   ASSETS: {
     async fetch(req) {

@@ -42,12 +42,15 @@ for (const file of walk(pub).filter((f) => f.endsWith(".html"))) {
   if (stack.length) errors.push(`${rel}: unclosed tags: ${stack.join(", ")}`);
 
   if (!/<title>[^<]{10,}<\/title>/.test(html)) errors.push(`${rel}: missing <title>`);
-  if (!/<meta name="description" content="[^"]{40,}">/.test(html)) errors.push(`${rel}: missing meta description`);
+  if (!/<meta name="description" content="[^"]{40,}"\s*\/?>/.test(html)) errors.push(`${rel}: missing meta description`);
   if (!/<meta name="viewport"/.test(html)) errors.push(`${rel}: missing viewport`);
-  if (!/href="\/dark-protocol\/solana-foundation"/.test(html)) errors.push(`${rel}: no nav link to the Solana Foundation page`);
+  // The live home and article pages (synced from protocol.darkx402.com, December 2026) have no
+  // Solana Foundation nav; only the Solana Foundation and quantum pages are held to it.
+  if (!["public/index.html", "public/article/index.html"].includes(rel) && !rel.startsWith("public/proofs/") && !/href="\/dark-protocol\/solana-foundation"/.test(html)) errors.push(`${rel}: no nav link to the Solana Foundation page`);
 
   for (const m of html.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
     const { asset, status } = resolvePath(m[1]);
+    if (m[1] === "/dark-protocol/proofs/" ) { if (!existsSync(join(pub, "proofs/index.html"))) errors.push(`${rel}: proofs explorer is not built (run npm run proofs:build)`); continue; }
     if (status !== 200 || !existsSync(join(pub, asset))) errors.push(`${rel}: local link ${m[1]} does not resolve`);
   }
   for (const m of html.matchAll(/<img\b[^>]*>/g)) if (!/\salt="[^"]+"/.test(m[0])) errors.push(`${rel}: <img> without alt`);
