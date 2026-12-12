@@ -113,6 +113,9 @@
     </ul>
     <p>So the honest claim is the one we have always used: <strong>deposit binding is formally verified under documented assumptions.</strong> The rest of the protocol is not yet proved, and we are not claiming otherwise. The broader pilot suite — the seven properties from the original <code>dark-protocol-pilot</code> project (4d9bdb7f-7176-492d-9e31-219601fc0f30) — has no verdict: its runs ended without proving or refuting any of its properties. When it lands, its results will be published here the same way: proved, refuted with the counterexample, or unresolved with the boundary stated.</p>
 
+    <h2>Reproduce the withdrawal checks</h2>
+    <p><a href="https://github.com/Solizardking/Dark-Protocol/blob/main/research/privacy/ARTICLE.md">Follow the article into the code</a> to compile the depth-20 circuit, check its 13,162 constraints and compare all 768 verification-key bytes. The <a href="/dark-protocol/proofs/">proof explorer</a> also records the amount encoding result and unresolved totality claim. These checks do not certify the deployed binary.</p>
+
     <h2>What remains</h2>
     <p><strong>The first proof is in. The rest of the suite has no verdict yet.</strong></p>
     <p>Deposit binding was the highest-value property — the one that kills the drain — and it is now proved under the boundary above. The remaining pilot properties (conservation of funds, withdraw gating, authority impotence, progress, root-history integrity, and no-UB/no-panics) have no verdict in the original pilot project, and we will publish each result as it lands: proved, refuted with a counterexample we'll fix, or unresolved with the boundary stated plainly. Mainnet stays gated on the full verification record and the MPC ceremony — one proved property, however central, does not open that gate by itself.</p>
