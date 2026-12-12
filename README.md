@@ -24,6 +24,9 @@ The note pool is alpha. It is not a private mainnet bank.
 
 </div>
 
+[Dark x402 article](https://protocol.darkx402.com/dark-protocol/article) · [Reproduce the circuit and check the proof evidence](research/privacy/ARTICLE.md)
+
+
 ---
 
 ```
