@@ -417,3 +417,7 @@ Don't trust the machine. Verify the proof.
 [Note pool source](dark-protocol-program/) · [SDK on npm](https://www.npmjs.com/package/@openclawdsol/dark-protocol-sdk) · [TEE agents on npm](https://www.npmjs.com/package/@openclawdsol/dark-tee-agents) · [CLAWD-TEE](https://github.com/Solizardking/clawd-tee)
 
 </div>
+
+## Experimental privacy work
+
+[Withdrawal checks, threshold custody and encrypted quotes](research/privacy/) are for local testing. No production authorization or settlement uses these experiments.
