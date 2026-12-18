@@ -118,3 +118,13 @@ test("home page states the exact promise-3 verdict and links to the proofs page"
   assert.match(home, /href="\/dark-protocol\/proofs\/"/);
   assert.doesNotMatch(home, /The run is in progress now/);
 });
+
+test("home and article qualify proof status and separate upgrade authority", () => {
+  for (const p of ["index.html", "article/index.html"]) {
+    const page = read(p);
+    assert.match(page, /Solana devnet · deposit binding proved under stated assumptions/);
+    assert.doesNotMatch(page, /zero-knowledge · formally verified|Prove it can't be cheated\./);
+    assert.match(page, /upgrade authority/i);
+    assert.match(page, /target_os = "solana"/);
+  }
+});
