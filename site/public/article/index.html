@@ -61,7 +61,7 @@
 <header>
   <div class="wrap nav">
     <div class="brand"><span class="dot"></span>DARK&nbsp;PROTOCOL <small>· BY DARKX402</small></div>
-    <div class="mono">solana · zero-knowledge · formally verified</div>
+    <div class="mono">Solana devnet · deposit binding proved under stated assumptions</div>
   </div>
 </header>
 
@@ -79,7 +79,7 @@
   <article>
 
     <h2>Why privacy on Solana needs more than a promise</h2>
-    <p>On a public blockchain, every payment leaves a trail anyone can follow forever. Dark Protocol breaks that trail without asking you to trust us: you deposit SOL into a shared pool, hold a private cryptographic note, and later withdraw to a fresh wallet using a zero-knowledge proof that shows "I own a valid note" without revealing which deposit was yours. No public link between the two wallets. No operator who can peek, freeze, or walk off with the funds — there's no operator at all, only code running on Solana that anyone can read.</p>
+    <p>On Solana devnet, Dark Protocol lets a user deposit test SOL and later withdraw with a zero-knowledge proof that does not identify the original deposit. This does not establish anonymity against timing or other metadata. The authority-bypass property is unresolved, and upgrade authority remains separate from the program’s own withdrawal rules.</p>
     <p>But a privacy pool is only worth using if its rules can't be bent. It must never pay out more than was deposited. Never accept a forged proof. Never let the same note be spent twice. Never contain a backdoor. "Trust us, we tested it" is not an answer. So over the past year, we set out to earn a better one.</p>
 
     <h2>The year of work</h2>
@@ -95,7 +95,7 @@
       <li><strong>Conservation of funds</strong> — the pool's ledger always equals the sum of successful deposits minus successful withdrawals; donations can't inflate it.</li>
       <li><strong>Withdraw gating</strong> — every check fires in exact order, and a rejected proof never burns a user's note.</li>
       <li><strong>Deposit binding</strong> — the NEW-1 property: the amount is sealed to the note, mathematically.</li>
-      <li><strong>Authority impotence</strong> — the pool's authority field can never be used as a backdoor; there is no admin path to the funds.</li>
+      <li><strong>Authority bypass resistance</strong>: the property asks whether the pool’s authority can bypass withdrawal checks. It does not cover replacing program code through an upgrade.</li>
       <li><strong>Progress</strong> — an honest user with a valid note can always withdraw; the pool can't brick itself.</li>
       <li><strong>Root-history integrity</strong> — the Merkle root history contains only roots the program itself produced.</li>
     </ol>
