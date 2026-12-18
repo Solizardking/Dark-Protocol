@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dark Protocol — Private transfers on Solana, with the math checked</title>
-<meta name="description" content="Dark Protocol is a privacy pool for Solana. This page explains, in plain language, how the code is being formally verified — proving the pool's rules hold for every possible action, not just the ones we tested.">
+<title>Dark Protocol | Solana devnet and proof status</title>
+<meta name="description" content="Dark Protocol is a Solana devnet privacy pool. Deposit binding is proved under documented assumptions; the Solana executable and remaining pool properties are not verified.">
 <style>
   :root{
     --bg:#05060a; --bg2:#0a0c14; --card:#0d1019; --line:#1c2130;
@@ -88,7 +88,7 @@
 <header>
   <div class="wrap nav">
     <div class="brand"><span class="dot"></span>DARK&nbsp;PROTOCOL <small>· BY DARKX402</small></div>
-    <div class="mono">solana · zero-knowledge · formally verified</div>
+    <div class="mono">Solana devnet · deposit binding proved under stated assumptions</div>
   </div>
 </header>
 
@@ -97,8 +97,8 @@
   <!-- HERO -->
   <div class="hero">
     <div class="kicker">Privacy pool for Solana</div>
-    <h1>Send privately.<br><span class="grad">Prove it can't be cheated.</span></h1>
-    <p class="lede">Dark Protocol lets you deposit SOL into a shared pool and withdraw it to a fresh wallet — with no public link between the two. And because a privacy pool is only worth using if its rules can't be bent, we're having the code <strong style="color:var(--text)">formally verified</strong>: machine-checked proof that the rules hold for <em>every</em> possible action, not just the ones we thought to test.</p>
+    <h1>Shielded transfers.<br><span class="grad">Proof status in the open.</span></h1>
+    <p class="lede">Dark Protocol is a shielded SOL pool on Solana devnet. A zero-knowledge proof can authorize a withdrawal without naming the deposit it spends. One pool property, deposit binding, is proved under documented assumptions for the x86-64 Rust build. The result does not cover the deployed Solana binary. Mainnet has not launched.</p>
     <div class="pills">
       <span class="pill"><span class="s s-green"></span>Live on Solana <strong>devnet</strong> (test network)</span>
       <span class="pill"><span class="s s-green"></span>Deposit binding — <strong>formally verified</strong> under documented assumptions</span>
@@ -136,7 +136,7 @@
   <section>
     <h2><span class="num">02</span>Testing checks examples. Proof checks everything.</h2>
     <p class="sub">Most software is tested: you try a few thousand scenarios and check the right thing happens. That catches a lot — but an attacker only needs the <em>one</em> scenario nobody tried.</p>
-    <p><strong>Formal verification</strong> is different. A specialised system reads the actual program code and tries to <em>prove</em>, mathematically, that a rule holds for <strong>every possible sequence of actions, in any order, with any amounts</strong> — the way you'd prove a theorem about all numbers, not just the ones you tested. If it can't prove a rule, it doesn't shrug: it produces a <strong>concrete counterexample</strong> — an exact recipe of steps that breaks the rule — so the bug can be fixed and the proof run again.</p>
+    <p><strong>Formal verification</strong> checks a specific claim under stated assumptions. A prover may find a proof, find a counterexample, or finish without a verdict. An unresolved run establishes neither safety nor a defect.</p>
     <p>On <strong>November 18, 2026</strong>, we submitted the Dark Protocol program to <strong>Aristotle</strong>, a formal-verification system built by <strong>Harmonic</strong>, under a project named <span class="mono">dark-protocol-pilot</span>. Here is where it stands, exactly as Aristotle returned it.</p>
     <p><strong>Promise 3, the amount is sealed to the note: PROVED, under stated assumptions.</strong> A dedicated Aristotle project, <span class="mono">dark-protocol-p4-deposit-binding</span> (<span class="mono">2180d381-18d6-4ca8-a1d8-6053aa24aae7</span>), returned this verdict in its final task <span class="mono">1da23066</span>. The proof covers the Rust source built in release mode for x86-64 Linux. It treats the pool's hashing, the proof-checker and a few library functions as stated contracts, and it accepts the "exactly once, in this order" parts of the property at the level of the calls the deposit makes to those contracts. <strong>It does not cover the <span class="mono">target_os = "solana"</span> build</strong> (its target-dependent dependency code is covered only by those stated contracts), <strong>the bodies of the dependency libraries</strong> (anchor-lang, solana-poseidon, ark-ff/ark-bn254, groth16-solana and the Rust standard-library functions <span class="mono">deposit</span> uses), or <strong>the deployed on-chain binary</strong>. A smaller piece of the same promise, the encoding of the deposit amount by <span class="mono">amount_to_field</span>, is also proved on its own; a separate property about that function always returning is unresolved, which is not a verdict.</p>
     <p><strong>The other promises have no verdict.</strong> The pilot project's runs ended without proving or refuting them. That means unfinished, not safe and not broken. When any of them returns, we will publish it here <strong>either way</strong> — proved, or refuted with the counterexample.</p>
@@ -164,8 +164,8 @@
     </div></div>
 
     <div class="promise"><div class="n">4</div><div>
-      <h3>There is no backdoor — not even for us</h3>
-      <p>The program records who deployed it, but that identity authorises nothing. The only way money ever leaves the pool is the proof-checked withdrawal path. No admin key, no operator override, no "emergency" shortcut.</p>
+      <h3>Can an authority bypass withdrawal checks?</h3>
+      <p>The property being checked is that a pool authority cannot bypass the proof-checked withdrawal path. It remains unresolved. Separately, upgrade authority can change program code; mainnet custody of that authority has not been finalized.</p>
     </div></div>
 
     <div class="promise"><div class="n">5</div><div>
@@ -245,7 +245,7 @@
     <h3>Who is Harmonic, and what is Aristotle?</h3>
     <p>Harmonic is the company behind Aristotle, an automated theorem-proving system that translates Rust programs into mathematical models and proves (or refutes) stated properties about them. In its published Solana case study, it produced 28 proved results on a production order-book program — and found two real bugs, which were fixed. That's the standard we're holding Dark Protocol to.</p>
     <h3>Did you have to hand over the code?</h3>
-    <p>Yes — verification means the verifier reads the real program, all of it, exactly as deployed on the test network. The submitted bundle contained only the program source and the specification: no keys, no credentials, nothing that could move funds.</p>
+    <p>The submitted bundle contained the program source and specification, not signing keys or credentials. The proved result applies to the documented host build and assumptions, not the deployed Solana executable.</p>
     <h3>When will results be published?</h3>
     <p>When the run completes — these proofs take minutes to days. This page will be updated with the per-promise outcomes and the verifier's own statement of what it did and didn't cover.</p>
   </section>
