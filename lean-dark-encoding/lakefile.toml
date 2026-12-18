@@ -1,0 +1,6 @@
+name = "dark-amount-encoding"
+version = "0.1.0"
+defaultTargets = ["DarkAmountEncoding"]
+
+[[lean_lib]]
+name = "DarkAmountEncoding"
